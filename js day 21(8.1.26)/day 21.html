@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 21</title>
+</head>
+<body>
+    <h1>task 1</h1>
+
+Create a box that uses @keyframes to move left to right continuously.
+
+    <style>
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            position: relative;
+            animation: moveLeftRight 2s infinite alternate;
+        }
+
+        @keyframes moveLeftRight {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: calc(100% - 100px);
+            }
+        }
+    </style>
+
+    <div class="box"></div>
+    <hr>
+    <h1>task 2</h1>
+    Create a loading text animation using CSS keyframes.
+    <style>
+        .loading-text {
+            font-size: 24px;
+            font-weight: bold;
+            animation: loadingAnimation 1.5s infinite;
+        }
+
+        @keyframes loadingAnimation {
+            0% {
+                content: "Loading";
+            }
+            33% {
+                content: "Loading.";
+            }
+            66% {
+                content: "Loading..";
+            }
+            100% {
+                content: "Loading...";
+            }
+        }   
+
+        .loading-text::after {
+            content: "Loading";
+            animation: loadingAnimation 1.5s infinite;
+        }
+    </style>
+    <div class="loading-text"></div>
+<hr>
+
+<h1>task 3</h1> 
+
+
+Animate a div to fade in and slide up on page load.
+
+    <style>
+        .fade-slide {
+            width: 200px;
+            height: 200px;
+            background-color: green;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 1s forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <div class="fade-slide"></div>  
+    <hr>
+
+
+<h1>task 4</h1>
+
+Create a button that triggers a CSS keyframe animation on click
+    <style>
+        .animate-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .button-animate {
+            animation: buttonClickAnimation 0.5s forwards;
+        }
+
+        @keyframes buttonClickAnimation {
+            0% {
+                transform: scale(1);
+                background-color: lightgray;
+            }
+            50% {
+                transform: scale(1.2);
+                background-color: gray;
+            }
+            100% {
+                transform: scale(1);
+                background-color: lightgray;
+            }
+        }
+    </style>
+
+    <button class="animate-button" onclick="this.classList.add('button-animate'); setTimeout(() => this.classList.remove('button-animate'), 500);">
+        Click Me
+    </button>   
+    <hr>
+
+<h1>task 5</h1>
+
+Create a card that flips on hover using CSS transform.
+
+    <style>
+        .flip-card {
+            background-color: transparent;
+            width: 200px;
+            height: 200px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+        }
+
+        .flip-card-front {
+            background-color: #bbb;
+            color: black;
+        }
+
+        .flip-card-back {
+            background-color: dodgerblue;
+            color: white;
+            transform: rotateY(180deg);
+        }
+    </style>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <h2>Front Side</h2>
+            </div>
+            <div class="flip-card-back">
+                <h2>Back Side</h2>
+            </div>
+        </div>
+    </div>  
+    <hr>
+
+    <h1>task 6</h1>
+Animate a progress effect using width change and keyframes.
+
+    <style>
+        .progress-bar {
+            width: 0;
+            height: 30px;
+            background-color: orange;
+            animation: loadProgress 3s forwards;
+        }
+
+        @keyframes loadProgress {
+            to {
+                width: 100%;
+            }
+        }
+    </style>
+
+    <div class="progress-bar"></div>    
+    <hr>
+
+    <h1>task 7</h1>
+    Create a bouncing ball animation using CSS
+
+    <style>
+        .bouncing-ball {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            border-radius: 50%;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                top: 0;
+            }
+            50% {
+                top: 200px;
+            }
+        }   
+    </style>
+    <div class="bouncing-ball"></div>
+    <hr>
+
+    <h1>task 8</h1>
+    Create a rotating loader using border and keyframes
+
+    <style>
+        .rotating-loader {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }       
+    </style>
+    <div class="rotating-loader"></div>
+    <hr>
+
+    <h1>task 9</h1>
+    animate text color change using keyframes
+
+    <style>
+        .color-change-text {
+            font-size: 24px;
+            font-weight: bold;
+            animation: textColorChange 4s infinite;
+        }
+
+        @keyframes textColorChange {
+            0% {
+                color: red;
+            }
+            25% {
+                color: blue;
+            }
+            50% {
+                color: green;
+            }
+            75% {
+                color: orange;
+            }
+            100% {
+                color: red;
+            }
+        }   
+    </style>
+    <div class="color-change-text">Color Changing Text</div>
+    <hr>
+
+    <h1>task 10</h1>
+
+Create a pulse animation for a button.
+
+    <style>
+        .pulse-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+            }
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+            }
+        }
+    </style>
+
+    <button class="pulse-button">Pulse Button</button>  
+    <hr>
+
+    <h1>task 11</h1>
+    .Pause a CSS animation when the mouse hovers over an element
+    <style>
+        .pause-animation {
+            width: 100px;
+            height: 100px;
+            background-color: purple;
+            animation: rotate 3s linear infinite;
+        }
+
+        .pause-animation:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }   
+    </style>
+    <div class="pause-animation"></div>
+<hr>
+
+<h1>task 12</h1>
+
+Change animation speed using a button click
+    <style>
+        .speed-control-box {
+            width: 100px;
+            height: 100px;
+            background-color: teal;
+            animation: move 4s linear infinite;
+        }
+
+        @keyframes move {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+    </style>
+
+    <div class="speed-control-box" id="speedBox"></div>
+    <button onclick="document.getElementById('speedBox').style.animationDuration = '1s';">Increase Speed</button>
+    <button onclick="document.getElementById('speedBox').style.animationDuration = '4s';">Normal Speed</button> 
+    <hr>
+
+    <h1>task 13</h1>
+.Create an animation that runs only once when the page loads.
+
+    <style>
+        .once-animation {
+            width: 150px;
+            height: 150px;
+            background-color: coral;
+            opacity: 0;
+            animation: fadeInOnce 2s forwards;
+        }
+
+        @keyframes fadeInOnce {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+
+    <div class="once-animation"></div>  
+    <hr>    
+
+    <h1>task 14</h1>
+
+Create a div that alternates between two positions using animation-direction
+    <style>
+        .alternate-box {
+            width: 100px;
+            height: 100px;
+            background-color: maroon;
+            position: relative;
+            animation: alternateMove 2s infinite alternate;
+        }
+
+        @keyframes alternateMove {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: 300px;
+            }
+        }
+    </style>
+
+    <div class="alternate-box"></div>  
+    <hr>
+
+    <h1>task 15</h1>
+    Create a CSS animation that starts after a delay.
+    <style>
+        .delayed-animation {
+            width: 150px;
+            height: 150px;
+            background-color: navy;
+            opacity: 0;
+            animation: fadeInDelayed 2s forwards;
+            animation-delay: 2s;
+        }
+
+        @keyframes fadeInDelayed {
+            to {
+                opacity: 1;
+            }
+        }       
+    </style>
+    <div class="delayed-animation"></div>
+    <hr>
+
+    <h1>task 16</h1>
+    Trigger animation by adding and removing a class using JavaScript
+    <style>
+        .js-animate-box {
+            width: 100px;
+            height: 100px;
+            background-color: olive;
+        }
+
+        .js-animate {
+            animation: jsBoxAnimation 1s forwards;
+        }
+
+        @keyframes jsBoxAnimation {
+            to {
+                transform: rotate(360deg);
+            }
+        }   
+    </style>
+    <div class="js-animate-box" id="jsBox"></div>
+    <hr>
+
+    <h1>task 17</h1>
+    Create a hover animation that uses both scale and rotate
+    <style>
+        .scale-rotate-box {
+            width: 100px;
+            height: 100px;
+            background-color: fuchsia;
+            transition: transform 0.5s;
+        }
+
+        .scale-rotate-box:hover {
+            transform: scale(1.2) rotate(15deg);
+        }   
+    </style>
+    <div class="scale-rotate-box"></div>
+    <hr>
+
+    <h1>task 18</h1>    
+    Create a text typing-like effect using CSS animation.
+
+    <style>
+        .typing-effect {
+            font-size: 24px;
+            font-family: monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid;
+            width: 0;
+            animation: typing 4s steps(20) forwards, blinkCaret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            to {
+                width: 15ch;
+            }
+        }
+
+        @keyframes blinkCaret {
+            0%, 100% {
+                border-color: transparent;
+            }
+            50% {
+                border-color: black;
+            }
+        }   
+    </style>
+    <div class="typing-effect">Typing Effect Animation</div>
+    <hr>
+
+    <h1>task 19</h1>
+
+Animate background color gradient using keyframes.
+    <style>
+        .gradient-background {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(270deg, #ff7e5f, #feb47b);
+            background-size: 400% 400%;
+            animation: gradientAnimation 8s ease infinite;
+        }
+
+        @keyframes gradientAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }   
+    </style>
+    <div class="gradient-background"></div>
+    <hr>    
+
+    <h1>task 20</h1>
+
+reate a box that shakes when a button is clicked.
+
+    <style>
+        .shake-box {
+            width: 100px;
+            height: 100px;
+            background-color: teal;
+            margin-bottom: 10px;
+        }
+
+        .shake {
+            animation: shakeAnimation 0.5s;
+        }
+
+        @keyframes shakeAnimation {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            50% {
+                transform: translateX(10px);
+            }
+            75% {
+                transform: translateX(-10px);
+            }
+        }   
+    </style>
+
+    <div class="shake-box" id="shakeBox"></div>
+    <button onclick="const box = document.getElementById('shakeBox'); box.classList.add('shake'); setTimeout(() => box.classList.remove('shake'), 500);">
+        Shake Box
+    </button>       
+    <hr>
+
+
+    <h1>task 21</h1>
+    .Stop and restart an animation using JavaScript.
+
+    <style>
+        .stop-restart-box {
+            width: 100px;
+            height: 100px;
+            background-color: orange;
+            animation: moveRight 3s linear infinite;
+        }
+
+        @keyframes moveRight {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }   
+    </style>
+    <div class="stop-restart-box" id="stopRestartBox"></div>
+    <button onclick="const boox = document.getElementById('stopRestartBox'); box.style.animationPlayState = 'paused';">
+        Stop Animation
+    </button>
+    <button onclick="const box = document.getElementById('stopRestartBox'); box
+.style.animationPlayState = 'running';">
+        Restart Animation
+    </button>
+<hr>
+
+<h1>task 22</h1>
+
+Create an animation that fills a bar from 0% to 100%
+    <style>
+        .fill-bar {
+            width: 0;
+            height: 30px;
+            background-color: limegreen;
+            animation: fillAnimation 5s forwards;
+        }
+
+        @keyframes fillAnimation {
+            to {
+                width: 100%;
+            }
+        }   
+    </style>
+    <div class="fill-bar"></div>    
+    <hr>
+
+    <h1>task 23</h1>
+    .Create multiple elements that animate with different delays.
+    <style>
+        .staggered-box {
+            width: 50px;
+            height: 50px;
+            background-color: coral;
+            margin: 5px;
+            display: inline-block;
+            opacity: 0;
+            animation: fadeInStaggered 1s forwards;
+        }
+
+        @keyframes fadeInStaggered {
+            to {
+                opacity: 1;
+            }
+        }       
+    </style>
+    <div>
+        <div class="staggered-box" style="animation-delay: 0s;"></div>
+        <div class="staggered-box" style="animation-delay: 0.5s;"></div>
+        <div class="staggered-box" style="animation-delay: 1s;"></div>
+        <div class="staggered-box" style="animation-delay: 1.5s;"></div>
+        <div class="staggered-box" style="animation-delay: 2s;"></div>
+    </div>
+        <hr>
+
+
+<h1>task 24</h1>
+
+Create a CSS animation using animation-fill-mode
+    <style>
+        .fill-mode-box {
+            width: 100px;
+            height: 100px;
+            background-color: pink;
+            animation: moveDown 2s forwards;
+        }
+
+        @keyframes moveDown {
+            to {
+                transform: translateY(200px);
+            }
+        }   
+    </style>
+    <div class="fill-mode-box"></div>  
+    <hr>
+
+        <h1>task 25</h1>
+        Create an animation that changes both opacity and position
+
+    <style>
+        .opacity-position-box {
+            width: 100px;
+            height: 100px;
+            background-color: cyan;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeMove 2s forwards;
+        }   
+        @keyframes fadeMove {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+    <div class="opacity-position-box"></div>
+    <hr>
+
+    <h1>task 26</h1>
+    Create a responsive layout with three breakpoints (mobile, tablet, desktop)
+
+    <style>
+        .responsive-box {
+            width: 100%;
+            height: 100px;
+            background-color: lightblue;
+        }
+
+        @media (min-width: 600px) {
+            .responsive-box {
+                background-color: lightgreen;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .responsive-box {
+                background-color: lightcoral;
+            }
+        }   
+    </style>
+    <div class="responsive-box"></div>
+    <hr>
+
+
+    <h1>task 27</h1>
+    Change animation behavior based on screen size using media queries.
+
+    <style>
+        .media-query-box {
+            width: 100px;
+            height: 100px;
+            background-color: gold;
+            animation: moveBox 3s linear infinite;
+        }
+
+        @keyframes moveBox {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .media-query-box {
+                animation-duration: 1.5s;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .media-query-box {
+                animation-duration: 2.5s;
+            }
+        }
+
+        @media (min-width: 901px) {
+            .media-query-box {
+                animation-duration: 3s;
+            }
+        }   
+    </style>
+    <div class="media-query-box"></div>
+    <hr>
+
+<h1>task 28</h1>
+
+Disable animations completely on screens smaller than 600px
+
+    <style>
+        .disable-animation-box {
+            width: 100px;
+            height: 100px;
+            background-color: silver;
+            animation: slide 3s linear infinite;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .disable-animation-box {
+                animation: none;
+            }
+        }   
+    </style>
+    <div class="disable-animation-box"></div>
+    <hr>
+
+    <h1>task 29</h1>
+    Create a responsive navbar with animated open/close effect
+    <style>
+        .navbar {
+            width: 100%;
+            background-color: #333;
+            overflow: hidden;
+        }
+
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .menu-icon {
+            display: none;
+            float: right;
+            padding: 14px 16px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .navbar a {display: none;}
+            .menu-icon {
+                display: block;
+            }
+        }
+
+        .navbar.responsive {position: relative;}
+        .navbar.responsive a {
+            float: none;
+            display: block;
+            text-align: left;
+        }   
+    </style>
+    <div class="navbar" id="myNavbar">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="javascript:void(0);" class="menu-icon" onclick="toggleNavbar()">&#9776;</a>    
+    </div>
+<script>
+    function toggleNavbar() {
+        var x = document.getElementById("myNavbar");
+        if (x.className === "navbar") {
+            x.className += " responsive";
+        } else {
+            x.className = "navbar";
+        }
+    }   
+</script>
+    <hr>
+
+
+    <h1>task 30</h1>
+
+    Change animation duration for mobile and desktop using media queries.
+    <style>
+        .duration-box {
+            width: 100px;
+            height: 100px;
+            background-color: darkorange;
+            animation: slideDuration 4s linear infinite;
+        }
+
+        @keyframes slideDuration {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .duration-box {
+                animation-duration: 2s;
+            }
+        }
+
+        @media (min-width: 601px) {
+            .duration-box {
+                animation-duration: 4s;
+            }
+        }   
+    </style>
+    <div class="duration-box"></div>
+<hr>
+
+<h1>task 31</h1>
+Create a responsive card layout with animated hover effects
+
+    <style>
+        .card {
+            width: 200px;
+            height: 300px;
+            background-color: lightgray;
+            margin: 10px;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 100%;
+                height: auto;
+            }
+        }   
+    </style>
+    <div class="card"></div>
+    <div class="card"></div>
+    <div class="card"></div>        
+    <hr>
+
+    <h1>task 32</h1>
+
+Switch from grid layout to flex layout using media queries.
+
+    <style>
+        .layout-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .layout-item {
+            background-color: lightpink;
+            height: 100px;
+        }
+
+        @media (max-width: 600px) {
+            .layout-container {
+                display: flex;
+                flex-direction: column;
+            }
+        }   
+    </style>
+    <div class="layout-container">
+        <div class="layout-item"></div>
+        <div class="layout-item"></div>
+        <div class="layout-item"></div>
+    </div>    
+    <hr>        
+
+    <h1>task 33</h1>
+.Create a sidebar that slides in only on mobile view
+
+    <style>
+        .sidebar {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .sidebar a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 25px;
+            color: #818181;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: #f1f1f1;
+        }
+
+        .openbtn {
+            font-size: 20px;
+            cursor: pointer;
+            background-color: #111;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+        }
+
+        @media (max-width: 600px) {
+            .sidebar {
+                width: 250px;
+            }
+        }   
+    </style>
+
+    <div id="mySidebar" class="sidebar">
+        <a href="javascript:void(0)" onclick="closeSidebar()">Close ×</a>
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Clients</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <button class="openbtn" onclick="openSidebar()">☰ Open Sidebar</button>
+
+    <script>
+        function openSidebar() {
+            document.getElementById("mySidebar").style.width = "250px";
+        }
+
+        function closeSidebar() {
+            document.getElementById("mySidebar").style.width = "0";
+        }
+    </script>  
+    <hr>        
+
+
+    <h1>task 34</h1>
+Animate layout reflow when screen size changes
+
+    <style>
+        .reflow-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .reflow-item {
+            background-color: lightseagreen;
+            width: 30%;
+            height: 100px;
+            transition: width 0.5s;
+        }
+
+        @media (max-width: 800px) {
+            .reflow-item {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .reflow-item {
+                width: 100%;
+            }
+        }   
+    </style>
+    <div class="reflow-container">  
+        <div class="reflow-item"></div> 
+        <div class="reflow-item"></div>
+        <div class="reflow-item"></div>
+        <div class="reflow-item"></div>
+        <div class="reflow-item"></div>
+        <div class="reflow-item"></div>
+    </div>  
+    <hr>
+
+    <h1>task 35</h1>
+
+    create a responsive image gallery with animated hover zoom.
+
+    <style>
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gallery img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 600px) {
+            .gallery img {
+                width: 100%;
+                height: auto;
+            }
+        }   
+    </style>
+    <div class="gallery">
+        <img src="images.jpg" alt="Image 1">
+        <img src="images (1).jpg" alt="Image 2">
+           <img src="images (2).jpg" alt="Image 3">   
+    </div>
+    <hr>
+
+    <h1>task 36</h1>
+
+.Use media queries to change keyframe animation direction.
+
+    <style>
+        .direction-box {
+            width: 100px;
+            height: 100px;
+            background-color: darkcyan;
+            position: relative;
+            animation: moveSide 3s linear infinite;
+        }
+
+        @keyframes moveSide {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .direction-box {
+                animation: moveSideReverse 3s linear infinite;
+            }
+        }
+
+        @keyframes moveSideReverse {
+            0% {
+                left: 300px;
+            }
+            100% {
+                left: 0;
+            }
+        }   
+    </style>
+    <div class="direction-box"></div>   
+<hr>
+
+<h1>task 37</h1>
+
+.Create text that animates differently on mobile vs desktop
+
+
+    <style>
+        .responsive-text {
+            font-size: 24px;
+            font-weight: bold;
+            animation: desktopAnimation 3s infinite;
+        }
+
+        @keyframes desktopAnimation {
+            0% {
+                color: black;
+            }
+            50% {
+                color: blue;
+            }
+            100% {
+                color: black;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .responsive-text {
+                animation: mobileAnimation 3s infinite;
+            }
+        }
+
+        @keyframes mobileAnimation {
+            0% {
+                color: black;
+            }
+            50% {
+                color: red;
+            }
+            100% {
+                color: black;
+            }
+        }   
+    </style>
+    <div class="responsive-text">Responsive Animated Text</div>
+    <hr>        
+
+    <h1>task 38</h1>
+
+    Create a responsive banner with animated text.
+
+    <style>
+        .banner {
+            width: 100%;
+            background-color: darkslateblue;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .banner-text {
+            font-size: 32px;
+            animation: bannerAnimation 4s infinite;
+        }
+
+        @keyframes bannerAnimation {
+            0% {
+                transform: scale(1);
+                color: white;
+            }
+            50% {
+                transform: scale(1.1);
+                color: yellow;
+            }
+            100% {
+                transform: scale(1);
+                color: white;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .banner-text {
+                font-size: 24px;
+            }
+        }       
+    </style>
+    <div class="banner">
+        <div class="banner-text">Responsive Animated Banner</div>   
+    </div>
+    <hr>
+
+
+    <h1>task 39</h1>
+.Reduce animation motion when screen width is small
+
+    <style>
+        .reduced-motion-box {
+            width: 100px;
+            height: 100px;
+            background-color: darkgoldenrod;
+            animation: slideMotion 3s linear infinite;
+        }
+
+        @keyframes slideMotion {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .reduced-motion-box {
+                animation: none;
+            }
+        }   
+    </style>
+    <div class="reduced-motion-box"></div>  
+    <hr>        
+
+    <h1>task 40</h1>
+
+Create a responsive button with different hover animations per device.
+
+    <style>
+        .responsive-button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .responsive-button:hover {
+            background-color: lightgray;
+        }
+
+        @media (min-width: 601px) {
+            .responsive-button:hover {
+                transform: scale(1.1);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .responsive-button:hover {
+                transform: rotate(5deg);
+            }
+        }   
+    </style>
+
+    <button class="responsive-button">Responsive Button</button>    
+
+<hr>
+
+<h1>task 41</h1>
+Animate height changes when layout switches between breakpoints.
+
+    <style>
+        .height-animate-box {
+            width: 100px;
+            height: 100px;
+            background-color: darkorchid;
+            transition: height 0.5s;
+        }
+
+        @media (max-width: 600px) {
+            .height-animate-box {
+                height: 200px;
+            }
+        }   
+    </style>
+    <div class="height-animate-box"></div>  
+    <hr>    
+
+    <h1 >task 42</h1>   
+
+Create a responsive modal with animated open/close effect.
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            animation: fadeInModal 0.5s;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            animation: slideDown 0.5s;
+        }
+
+        @keyframes fadeInModal {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideDown {
+            from {transform: translateY(-50px);}
+            to {transform: translateY(0);}
+        }   
+    </style>
+
+    <button onclick="document.getElementById('myModal').style.display='block'">Open Modal</button>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span onclick="document.getElementById('myModal').style.display='none'" style="float:right;cursor:pointer;">&times;</span>
+            <p>This is a responsive modal with animated open/close effect.</p>
+        </div>
+    </div>      
+<hr>
+
+<h1>task 43</h1>
+Change animation timing function using media queries
+    <style>
+        .timing-box {
+            width: 100px;
+            height: 100px;
+            background-color: darkslategray;
+            position: relative;
+            animation: moveTiming 3s infinite;
+            animation-timing-function: linear;
+        }
+
+        @keyframes moveTiming {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .timing-box {
+                animation-timing-function: ease-in-out;
+            }
+        }   
+    </style>
+    <div class="timing-box"></div>  
+    <hr>    
+
+    <h1>task 44</h1>
+Create a responsive footer with animated links
+
+    <style>
+        .footer {
+            width: 100%;
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .footer a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .footer a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s;
+        }
+
+        .footer a:hover::after {
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .footer a {
+                display: block;
+                margin: 10px 0;
+            }
+        }   
+    </style>
+    <div class="footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>  
+    <hr>    
+
+    <h1>task 45</h1>
+   Animate menu items differently based on screen size
+
+    <style>
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-item {
+            padding: 10px 15px;
+            background-color: lightcoral;
+            cursor: pointer;
+            animation: desktopMenuAnimation 2s infinite;
+        }
+
+        @keyframes desktopMenuAnimation {
+            0% {
+                background-color: lightcoral;
+            }
+            50% {
+                background-color: lightseagreen;
+            }
+            100% {
+                background-color: lightcoral;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .menu-item {
+                animation: mobileMenuAnimation 2s infinite;
+            }
+        }
+
+        @keyframes mobileMenuAnimation {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }   
+    </style>
+    <div class="menu">
+        <div class="menu-item">Item 1</div>
+        <div class="menu-item">Item 2</div>
+        <div class="menu-item">Item 3</div>
+    </div>      
+    <hr>        
+
+    <h1>task 46</h1>
+    Create a responsive section where animations trigger on scroll
+
+    <style>
+        .scroll-animate-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: lightyellow;
+        }
+
+        .scroll-animate-box {
+            width: 100px;
+            height: 100px;
+            background-color: tomato;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s, transform 1s;
+        }
+
+        .scroll-animate-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }       
+    </style>
+    <div class="scroll-animate-section">
+        <div class="scroll-animate-box" id="scrollBox"></div>
+    </div>
+    <hr>
+
+    <h1>task 47</h1>
+    Combine transition and keyframes in the same layout
+
+    <style>
+        .combined-box {
+            width: 100px;
+            height: 100px;
+            background-color: lightsteelblue;
+            animation: colorChange 3s infinite;
+            transition: transform 0.5s;
+        }
+
+        .combined-box:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes colorChange {
+            0% {
+                background-color: lightsteelblue;
+            }
+            50% {
+                background-color: lightcoral;
+            }
+            100% {
+                background-color: lightsteelblue;
+            }
+        }   
+    </style>
+    <div class="combined-box"></div>
+    <hr>
+
+    <h1>task 48</h1>
+   Create a responsive dashboard layout with animated cards.
+    <style>
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            background-color: lightgray;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }   
+    </style>
+    <div class="dashboard">
+        <div class="dashboard-card">Card 1</div>
+        <div class="dashboard-card">Card 2</div>
+        <div class="dashboard-card">Card 3</div>
+        <div class="dashboard-card">Card 4</div>
+    </div>      
+    <hr>    
+
+    <h1>task 49</h1>
+
+
+Create a page where animations are enabled only on desktop.
+
+    <style>
+        .desktop-animation-box {
+            width: 100px;
+            height: 100px;
+            background-color: mediumslateblue;
+            animation: desktopOnlyAnimation 3s linear infinite;
+        }
+
+        @keyframes desktopOnlyAnimation {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(300px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .desktop-animation-box {
+                animation: none;
+            }
+        }   
+    </style>
+    <div class="desktop-animation-box"></div>  
+    <hr>        
+
+    <h1>task 50</h1>
+    .Build a fully responsive page with adaptive animations for all screen sizes
+    <style>
+        .adaptive-box {
+            width: 100px;
+            height: 100px;
+            background-color: mediumaquamarine;
+            position: relative;
+            animation: adaptiveMove 4s linear infinite;
+        }
+
+        @keyframes adaptiveMove {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: 300px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .adaptive-box {
+                animation-duration: 2s;
+            }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .adaptive-box {
+                animation-duration: 3s;
+            }
+        }
+
+        @media (min-width: 901px) {
+            .adaptive-box {
+                animation-duration: 4s;
+            }
+        }   
+    </style>
+    <div class="adaptive-box"></div>
+<hr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
